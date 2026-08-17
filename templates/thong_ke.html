@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block tieu_de %}Thống kê chi tiêu{% endblock %}
+
+{% block noi_dung %}
+<h2 class="tieu-de-trang">Thống kê chi tiêu</h2>
+
+<section class="the-tom-tat">
+  <div class="the the-thu">
+    <span class="nhan">Tổng thu</span>
+    <span class="so">{{ tom_tat.tong_thu | tien }}</span>
+  </div>
+  <div class="the the-chi">
+    <span class="nhan">Tổng chi</span>
+    <span class="so">{{ tom_tat.tong_chi | tien }}</span>
+  </div>
+  <div class="the the-du">
+    <span class="nhan">Số dư</span>
+    <span class="so">{{ tom_tat.so_du | tien }}</span>
+  </div>
+  <div class="the">
+    <span class="nhan">Trung bình mỗi giao dịch chi</span>
+    <span class="so">{{ tom_tat.trung_binh_chi | tien }}</span>
+  </div>
+  <div class="the">
+    <span class="nhan">Tổng số giao dịch</span>
+    <span class="so">{{ tom_tat.so_giao_dich }}</span>
+  </div>
+</section>
+
+<section class="khoi">
+  <h3>Giao dịch chi lớn nhất &amp; nhỏ nhất</h3>
+  <table class="bang bang-hep">
+    <tbody>
+      <tr>
+        <th>Lớn nhất</th>
+        {% if lon_nhat %}
+        <td>{{ lon_nhat.ngay }}</td>
+        <td>{{ lon_nhat.danh_muc | bieu_tuong_dm }} {{ lon_nhat.danh_muc | ten_dm }}</td>
+        <td>{{ lon_nhat.mo_ta }}</td>
+        <td class="phai so-chi">{{ lon_nhat.so_tien | tien }}</td>
+        {% else %}
+        <td colspan="4">Chưa có dữ liệu.</td>
+        {% endif %}
+      </tr>
+      <tr>
+        <th>Nhỏ nhất</th>
+        {% if nho_nhat %}
+        <td>{{ nho_nhat.ngay }}</td>
+        <td>{{ nho_nhat.danh_muc | bieu_tuong_dm }} {{ nho_nhat.danh_muc | ten_dm }}</td>
+        <td>{{ nho_nhat.mo_ta }}</td>
+        <td class="phai so-chi">{{ nho_nhat.so_tien | tien }}</td>
+        {% else %}
+        <td colspan="4">Chưa có dữ liệu.</td>
+        {% endif %}
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="khoi">
+  <h3>Chi tiêu theo danh mục</h3>
+  <table class="bang">
+    <thead>
+      <tr>
+        <th>Danh mục</th>
+        <th class="phai">Số tiền</th>
+        <th class="phai">Tỉ lệ</th>
+        <th class="phai">Số giao dịch</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for muc in theo_danh_muc %}
+      <tr>
+        <td>
+          <span class="dau-mau" style="background: {{ muc.ma | mau_dm }}"></span>
+          {{ muc.ma | bieu_tuong_dm }} {{ muc.ten }}
+        </td>
+        <td class="phai">{{ muc.tong | tien }}</td>
+        <td class="phai">{{ muc.phan_tram }}%</td>
+        <td class="phai">{{ muc.so_luong }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Chưa có giao dịch chi nào.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <figure class="khung-bieu-do">
+    {{ svg_danh_muc | safe }}
+    <figcaption>Biểu đồ 1: Cột ngang - tổng chi theo từng danh mục.</figcaption>
+  </figure>
+</section>
+
+<section class="khoi">
+  <h3>Chi tiêu theo tháng</h3>
+  <table class="bang">
+    <thead>
+      <tr>
+        <th>Tháng</th>
+        <th class="phai">Tổng chi</th>
+        <th class="phai">Tổng thu</th>
+        <th class="phai">Số giao dịch chi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for muc in theo_thang %}
+      <tr>
+        <td>{{ muc.ten }} <span class="ma">({{ muc.thang }})</span></td>
+        <td class="phai so-chi">{{ muc.tong | tien }}</td>
+        <td class="phai so-thu">{{ muc.thu | tien }}</td>
+        <td class="phai">{{ muc.so_luong }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Chưa có dữ liệu theo tháng.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <figure class="khung-bieu-do">
+    {{ svg_thang | safe }}
+    <figcaption>Biểu đồ 2: Cột dọc - tổng chi theo từng tháng.</figcaption>
+  </figure>
+</section>
+{% endblock %}

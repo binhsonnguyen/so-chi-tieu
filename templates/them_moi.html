@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block tieu_de %}Thêm giao dịch{% endblock %}
+
+{% block noi_dung %}
+<h2 class="tieu-de-trang">Thêm giao dịch mới</h2>
+
+{% if loi %}
+  <div class="thong-bao tb-loi">{{ loi }}</div>
+{% endif %}
+
+<form class="khung-nhap" method="post" action="{{ url_for('trang_them_moi') }}">
+  <div class="hang-nhap">
+    <label for="ngay">Ngày giao dịch</label>
+    <input type="date" id="ngay" name="ngay" max="{{ hom_nay }}"
+           value="{{ gia_tri.ngay or hom_nay }}" required>
+    <p class="goi-y">Định dạng YYYY-MM-DD, không nhận ngày ở tương lai.</p>
+  </div>
+
+  <div class="hang-nhap">
+    <label for="loai">Loại giao dịch</label>
+    <select id="loai" name="loai">
+      {% for ma_loai, ten in CAC_LOAI.items() %}
+        <option value="{{ ma_loai }}" {% if gia_tri.loai == ma_loai %}selected{% endif %}>
+          {{ ten }}
+        </option>
+      {% endfor %}
+    </select>
+    <p class="goi-y">Chọn "Thu nhập" cho tiền vào, "Chi tiêu" cho tiền ra.</p>
+  </div>
+
+  <div class="hang-nhap">
+    <label for="danh_muc">Danh mục</label>
+    <select id="danh_muc" name="danh_muc">
+      <option value="">-- Chọn danh mục --</option>
+      {% for ma, cau_hinh in DANH_MUC.items() %}
+        <option value="{{ ma }}" {% if gia_tri.danh_muc == ma %}selected{% endif %}>
+          {{ cau_hinh.bieu_tuong }} {{ cau_hinh.ten }} ({{ cau_hinh.loai | ten_loai }})
+        </option>
+      {% endfor %}
+    </select>
+    <p class="goi-y">Danh mục phải cùng loại với giao dịch (ví dụ "Lương" là thu).</p>
+  </div>
+
+  <div class="hang-nhap">
+    <label for="mo_ta">Mô tả</label>
+    <input type="text" id="mo_ta" name="mo_ta" maxlength="120"
+           value="{{ gia_tri.mo_ta or '' }}" placeholder="Ví dụ: Cơm trưa văn phòng">
+    <p class="goi-y">Không để trống, tối đa 100 ký tự.</p>
+  </div>
+
+  <div class="hang-nhap">
+    <label for="so_tien">Số tiền (VND)</label>
+    <input type="text" id="so_tien" name="so_tien"
+           value="{{ gia_tri.so_tien or '' }}" placeholder="45000 hoặc 45.000">
+    <p class="goi-y">Số nguyên dương. Chấp nhận dấu chấm hoặc dấu phẩy phân cách nghìn.</p>
+  </div>
+
+  <div class="hang-nhap hang-nut">
+    <button type="submit" class="nut nut-chinh">Lưu giao dịch</button>
+    <a class="nut nut-phu" href="{{ url_for('trang_danh_sach') }}">Huỷ bỏ</a>
+  </div>
+</form>
+{% endblock %}

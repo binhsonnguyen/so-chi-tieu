@@ -1,0 +1,365 @@
+{
+  "phien_ban": "1.0",
+  "giao_dich": [
+    {
+      "ma": "GD0001",
+      "ngay": "2026-05-05",
+      "danh_muc": "luong",
+      "mo_ta": "Lương tháng 4 công ty",
+      "so_tien": 9500000,
+      "loai": "thu"
+    },
+    {
+      "ma": "GD0002",
+      "ngay": "2026-05-05",
+      "danh_muc": "nha_o",
+      "mo_ta": "Tiền thuê phòng trọ tháng 5",
+      "so_tien": 2500000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0003",
+      "ngay": "2026-05-06",
+      "danh_muc": "nha_o",
+      "mo_ta": "Tiền điện nước tháng 4",
+      "so_tien": 420000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0004",
+      "ngay": "2026-05-07",
+      "danh_muc": "an_uong",
+      "mo_ta": "Cơm trưa văn phòng",
+      "so_tien": 45000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0005",
+      "ngay": "2026-05-08",
+      "danh_muc": "di_chuyen",
+      "mo_ta": "Xăng xe máy",
+      "so_tien": 90000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0006",
+      "ngay": "2026-05-10",
+      "danh_muc": "an_uong",
+      "mo_ta": "Đi chợ nấu ăn cuối tuần",
+      "so_tien": 260000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0007",
+      "ngay": "2026-05-12",
+      "danh_muc": "hoc_tap",
+      "mo_ta": "Mua giáo trình Khoa học dữ liệu",
+      "so_tien": 185000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0008",
+      "ngay": "2026-05-14",
+      "danh_muc": "giai_tri",
+      "mo_ta": "Vé xem phim CGV cùng bạn",
+      "so_tien": 120000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0009",
+      "ngay": "2026-05-15",
+      "danh_muc": "an_uong",
+      "mo_ta": "Trà sữa với nhóm học",
+      "so_tien": 65000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0010",
+      "ngay": "2026-05-17",
+      "danh_muc": "suc_khoe",
+      "mo_ta": "Thuốc cảm và khẩu trang",
+      "so_tien": 135000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0011",
+      "ngay": "2026-05-19",
+      "danh_muc": "di_chuyen",
+      "mo_ta": "Vé xe bus tháng",
+      "so_tien": 200000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0012",
+      "ngay": "2026-05-21",
+      "danh_muc": "mua_sam",
+      "mo_ta": "Áo sơ mi đi thực tập",
+      "so_tien": 350000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0013",
+      "ngay": "2026-05-23",
+      "danh_muc": "thu_khac",
+      "mo_ta": "Dạy kèm môn Toán cho học sinh",
+      "so_tien": 1200000,
+      "loai": "thu"
+    },
+    {
+      "ma": "GD0014",
+      "ngay": "2026-05-25",
+      "danh_muc": "an_uong",
+      "mo_ta": "Cơm trưa quán gần trường",
+      "so_tien": 40000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0015",
+      "ngay": "2026-05-27",
+      "danh_muc": "hoc_tap",
+      "mo_ta": "In tài liệu và photo bài tập lớn",
+      "so_tien": 75000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0016",
+      "ngay": "2026-06-03",
+      "danh_muc": "luong",
+      "mo_ta": "Lương tháng 5 công ty",
+      "so_tien": 9500000,
+      "loai": "thu"
+    },
+    {
+      "ma": "GD0017",
+      "ngay": "2026-06-03",
+      "danh_muc": "an_uong",
+      "mo_ta": "Cơm trưa văn phòng",
+      "so_tien": 45000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0018",
+      "ngay": "2026-06-04",
+      "danh_muc": "nha_o",
+      "mo_ta": "Tiền thuê phòng trọ tháng 6",
+      "so_tien": 2500000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0019",
+      "ngay": "2026-06-05",
+      "danh_muc": "nha_o",
+      "mo_ta": "Tiền điện nước tháng 5",
+      "so_tien": 510000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0020",
+      "ngay": "2026-06-06",
+      "danh_muc": "di_chuyen",
+      "mo_ta": "Xăng xe máy",
+      "so_tien": 85000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0021",
+      "ngay": "2026-06-08",
+      "danh_muc": "an_uong",
+      "mo_ta": "Đi chợ nấu ăn cả tuần",
+      "so_tien": 320000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0022",
+      "ngay": "2026-06-10",
+      "danh_muc": "hoc_tap",
+      "mo_ta": "Khoá học Python online",
+      "so_tien": 499000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0023",
+      "ngay": "2026-06-12",
+      "danh_muc": "giai_tri",
+      "mo_ta": "Cà phê gặp nhóm bạn cũ",
+      "so_tien": 95000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0024",
+      "ngay": "2026-06-14",
+      "danh_muc": "suc_khoe",
+      "mo_ta": "Khám răng định kỳ",
+      "so_tien": 300000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0025",
+      "ngay": "2026-06-16",
+      "danh_muc": "mua_sam",
+      "mo_ta": "Chuột không dây cho laptop",
+      "so_tien": 250000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0026",
+      "ngay": "2026-06-18",
+      "danh_muc": "an_uong",
+      "mo_ta": "Lẩu sinh nhật bạn cùng phòng",
+      "so_tien": 220000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0027",
+      "ngay": "2026-06-20",
+      "danh_muc": "di_chuyen",
+      "mo_ta": "Grab đi phỏng vấn thực tập",
+      "so_tien": 68000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0028",
+      "ngay": "2026-06-22",
+      "danh_muc": "thu_khac",
+      "mo_ta": "Bán lại sách cũ cho khoá dưới",
+      "so_tien": 250000,
+      "loai": "thu"
+    },
+    {
+      "ma": "GD0029",
+      "ngay": "2026-06-24",
+      "danh_muc": "hoc_tap",
+      "mo_ta": "Lệ phí thi chứng chỉ tiếng Anh",
+      "so_tien": 800000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0030",
+      "ngay": "2026-06-26",
+      "danh_muc": "khac",
+      "mo_ta": "Gói cước Internet phòng trọ",
+      "so_tien": 180000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0031",
+      "ngay": "2026-07-02",
+      "danh_muc": "luong",
+      "mo_ta": "Lương tháng 6 công ty",
+      "so_tien": 10200000,
+      "loai": "thu"
+    },
+    {
+      "ma": "GD0032",
+      "ngay": "2026-07-02",
+      "danh_muc": "nha_o",
+      "mo_ta": "Tiền thuê phòng trọ tháng 7",
+      "so_tien": 2500000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0033",
+      "ngay": "2026-07-03",
+      "danh_muc": "nha_o",
+      "mo_ta": "Tiền điện nước tháng 6 (mùa nóng)",
+      "so_tien": 680000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0034",
+      "ngay": "2026-07-04",
+      "danh_muc": "an_uong",
+      "mo_ta": "Cơm trưa văn phòng",
+      "so_tien": 50000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0035",
+      "ngay": "2026-07-06",
+      "danh_muc": "di_chuyen",
+      "mo_ta": "Xăng xe máy",
+      "so_tien": 95000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0036",
+      "ngay": "2026-07-08",
+      "danh_muc": "mua_sam",
+      "mo_ta": "Quạt điện cho phòng trọ",
+      "so_tien": 450000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0037",
+      "ngay": "2026-07-10",
+      "danh_muc": "an_uong",
+      "mo_ta": "Đi chợ nấu ăn cả tuần",
+      "so_tien": 340000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0038",
+      "ngay": "2026-07-12",
+      "danh_muc": "giai_tri",
+      "mo_ta": "Vé nhạc hội sinh viên",
+      "so_tien": 150000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0039",
+      "ngay": "2026-07-14",
+      "danh_muc": "hoc_tap",
+      "mo_ta": "Mua sách Thống kê ứng dụng",
+      "so_tien": 210000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0040",
+      "ngay": "2026-07-16",
+      "danh_muc": "suc_khoe",
+      "mo_ta": "Vitamin và nước điện giải",
+      "so_tien": 165000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0041",
+      "ngay": "2026-07-18",
+      "danh_muc": "thu_khac",
+      "mo_ta": "Thưởng dự án nhỏ ở công ty",
+      "so_tien": 1500000,
+      "loai": "thu"
+    },
+    {
+      "ma": "GD0042",
+      "ngay": "2026-07-20",
+      "danh_muc": "di_chuyen",
+      "mo_ta": "Vé xe khách về quê thăm nhà",
+      "so_tien": 250000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0043",
+      "ngay": "2026-07-25",
+      "danh_muc": "mua_sam",
+      "mo_ta": "Balo đi làm mới",
+      "so_tien": 420000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0044",
+      "ngay": "2026-07-28",
+      "danh_muc": "khac",
+      "mo_ta": "Quà sinh nhật mẹ",
+      "so_tien": 500000,
+      "loai": "chi"
+    },
+    {
+      "ma": "GD0045",
+      "ngay": "2026-07-30",
+      "danh_muc": "giai_tri",
+      "mo_ta": "Thuê sân cầu lông với đồng nghiệp",
+      "so_tien": 80000,
+      "loai": "chi"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Môi trường ảo Python
+.venv/
+venv/
+
+# File biên dịch của Python
+__pycache__/
+*.pyc
+
+# Bộ nhớ đệm của pytest
+.pytest_cache/
+
+# File hệ thống macOS
+.DS_Store
+
+# File tạm khi ghi dữ liệu
+*.tmp
+
+# LƯU Ý: du_lieu/chi_tieu.json là dữ liệu mẫu, PHẢI được commit.

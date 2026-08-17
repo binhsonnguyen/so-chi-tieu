@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block tieu_de %}Sổ Chi Tiêu{% endblock %} | Sổ Chi Tiêu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="dau-trang">
+    <div class="khung">
+      <div class="thuong-hieu">
+        <span class="logo">₫</span>
+        <div>
+          <h1>Sổ Chi Tiêu</h1>
+          <p class="phu-de">Quản lý &amp; phân tích chi tiêu cá nhân</p>
+        </div>
+      </div>
+      <nav class="thuc-don">
+        <a href="{{ url_for('trang_danh_sach') }}">Danh sách</a>
+        <a href="{{ url_for('trang_them_moi') }}">Thêm mới</a>
+        <a href="{{ url_for('trang_thong_ke') }}">Thống kê</a>
+        <a href="{{ url_for('xuat_csv') }}">Xuất CSV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="khung noi-dung">
+    {% with cac_thong_bao = get_flashed_messages(with_categories=true) %}
+      {% if cac_thong_bao %}
+        {% for loai_tb, noi_dung_tb in cac_thong_bao %}
+          <div class="thong-bao {{ 'tb-thanh-cong' if loai_tb == 'thanh_cong' else 'tb-canh-bao' }}">
+            {{ noi_dung_tb }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block noi_dung %}{% endblock %}
+  </main>
+
+  <footer class="chan-trang">
+    <div class="khung">
+      <p>Bài tập lớn môn <strong>Khoa học Dữ liệu</strong> &mdash; Trường Đại học Thành Đô</p>
+      <p>Sinh viên thực hiện: Nguyễn Bình Sơn &middot; {{ nam_hien_tai }}</p>
+    </div>
+  </footer>
+</body>
+</html>

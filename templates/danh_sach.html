@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block tieu_de %}Danh sách giao dịch{% endblock %}
+
+{% block noi_dung %}
+<h2 class="tieu-de-trang">Danh sách giao dịch</h2>
+
+<section class="the-tom-tat">
+  <div class="the the-thu">
+    <span class="nhan">Tổng thu</span>
+    <span class="so">{{ tom_tat.tong_thu | tien }}</span>
+  </div>
+  <div class="the the-chi">
+    <span class="nhan">Tổng chi</span>
+    <span class="so">{{ tom_tat.tong_chi | tien }}</span>
+  </div>
+  <div class="the the-du">
+    <span class="nhan">Số dư</span>
+    <span class="so">{{ tom_tat.so_du | tien }}</span>
+  </div>
+  <div class="the">
+    <span class="nhan">Giao dịch đang xem</span>
+    <span class="so">{{ tom_tat.so_giao_dich }} / {{ tong_so }}</span>
+  </div>
+</section>
+
+<form class="khung-loc" method="get" action="{{ url_for('trang_danh_sach') }}">
+  <div class="o-loc">
+    <label for="danh_muc">Danh mục</label>
+    <select name="danh_muc" id="danh_muc">
+      <option value="">-- Tất cả danh mục --</option>
+      {% for ma, cau_hinh in DANH_MUC.items() %}
+        <option value="{{ ma }}" {% if ma == danh_muc_loc %}selected{% endif %}>
+          {{ cau_hinh.bieu_tuong }} {{ cau_hinh.ten }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="o-loc">
+    <label for="thang">Tháng</label>
+    <select name="thang" id="thang">
+      <option value="">-- Tất cả các tháng --</option>
+      {% for thang in cac_thang %}
+        <option value="{{ thang }}" {% if thang == thang_loc %}selected{% endif %}>
+          {{ nhan_thang(thang) }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="o-loc o-loc-rong">
+    <label for="tu_khoa">Tìm trong mô tả</label>
+    <input type="text" name="tu_khoa" id="tu_khoa" value="{{ tu_khoa }}"
+           placeholder="Ví dụ: com trua (không cần dấu)">
+  </div>
+
+  <div class="o-loc o-loc-nut">
+    <button type="submit" class="nut nut-chinh">Lọc</button>
+    <a class="nut nut-phu" href="{{ url_for('trang_danh_sach') }}">Xoá lọc</a>
+  </div>
+</form>
+
+{% if giao_dich %}
+<div class="bang-cuon">
+  <table class="bang">
+    <thead>
+      <tr>
+        <th>Mã</th>
+        <th>Ngày</th>
+        <th>Danh mục</th>
+        <th>Mô tả</th>
+        <th>Loại</th>
+        <th class="phai">Số tiền</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for muc in giao_dich %}
+      <tr>
+        <td class="ma">{{ muc.ma }}</td>
+        <td>{{ muc.ngay }}</td>
+        <td>
+          <span class="dau-mau" style="background: {{ muc.danh_muc | mau_dm }}"></span>
+          {{ muc.danh_muc | bieu_tuong_dm }} {{ muc.danh_muc | ten_dm }}
+        </td>
+        <td>{{ muc.mo_ta }}</td>
+        <td>
+          <span class="nhan-loai {{ 'loai-thu' if muc.loai == 'thu' else 'loai-chi' }}">
+            {{ muc.loai | ten_loai }}
+          </span>
+        </td>
+        <td class="phai {{ 'so-thu' if muc.loai == 'thu' else 'so-chi' }}">
+          {{ muc.so_tien | tien }}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('xoa', ma=muc.ma) }}">
+            <button type="submit" class="nut nut-xoa">Xoá</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="trong">Không có giao dịch nào khớp với điều kiện lọc.
+     <a href="{{ url_for('trang_them_moi') }}">Thêm giao dịch mới</a>.</p>
+{% endif %}
+{% endblock %}

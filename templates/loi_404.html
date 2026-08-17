@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block tieu_de %}Không tìm thấy trang{% endblock %}
+
+{% block noi_dung %}
+<section class="khoi khoi-loi">
+  <p class="ma-loi">404</p>
+  <h2>Không tìm thấy trang bạn yêu cầu</h2>
+  <p>Địa chỉ <code>{{ duong_dan }}</code> không tồn tại trong ứng dụng Sổ Chi Tiêu.</p>
+  <p>
+    <a class="nut nut-chinh" href="{{ url_for('trang_danh_sach') }}">Về trang danh sách</a>
+    <a class="nut nut-phu" href="{{ url_for('trang_thong_ke') }}">Xem thống kê</a>
+  </p>
+</section>
+{% endblock %}
