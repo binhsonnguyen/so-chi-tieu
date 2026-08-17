@@ -145,7 +145,20 @@ Kết quả mong đợi: `71 passed`.
 | Chi tháng 6/2026 | 5.872.000 ₫ |
 | Chi tháng 7/2026 | 5.890.000 ₫ |
 
-## 9. Thông tin môn học
+## 9. Quyển báo cáo và minh chứng
+
+| Nội dung | Đường dẫn |
+|---|---|
+| Quyển báo cáo (HTML, in khổ A4) | `bao_cao/index.html` |
+| CSS trình bày bản in | `bao_cao/bao_cao.css` |
+| Ảnh minh chứng chạy chương trình | `bao_cao/minh_chung/` (14 hình) |
+| Kịch bản quay clip demo | `bao_cao/kich_ban_demo.md` |
+
+Cách xuất PDF để đóng quyển: mở `bao_cao/index.html` bằng Chrome → nhấn nút
+**In / Lưu PDF** ở đầu trang (hoặc `Cmd/Ctrl + P`) → chọn khổ **A4**, lề
+**Mặc định**, bật **Đồ hoạ nền**.
+
+## 10. Thông tin môn học
 
 - **Môn học:** Khoa học Dữ liệu
 - **Trường:** Đại học Thành Đô

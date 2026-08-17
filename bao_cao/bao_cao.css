@@ -1,0 +1,922 @@
+/* ==========================================================================
+   bao_cao.css — CSS trinh bay bao cao bai tap lon, toi uu cho in A4
+   Mon: Khoa hoc Du lieu — Truong Dai hoc Thanh Do
+   Khong dung CDN, khong font ngoai, khong JS ngoai.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Bien mau va kich thuoc
+   -------------------------------------------------------------------------- */
+:root {
+  --muc: #1e4a7a;          /* xanh muc — mau nhan duy nhat */
+  --den: #000000;
+  --xam-vien: #999999;
+  --xam-nhat: #f0f0f0;     /* nen header bang */
+  --xam-code: #fafafa;     /* nen khoi code */
+  --than-font: "Times New Roman", Times, serif;
+  --mono-font: "Courier New", Courier, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. Thiet lap trang in A4
+   -------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 25mm 20mm 22mm 30mm; /* le trai rong de dong quyen */
+}
+
+/* --------------------------------------------------------------------------
+   3. Thiet lap co ban
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: var(--den);
+  font-family: var(--than-font);
+  font-size: 13pt;
+  line-height: 1.55;
+  text-align: justify;
+  /* Khoi tao counter cap quyen. Luu y: KHONG khoi tao `bang` va `hinh` o day —
+     neu khoi tao tren <body>, Chrome se bo qua lenh counter-reset lai o moi <h1>,
+     khien so hieu bang/hinh chay lien tuc qua cac chuong thay vi dem lai tu 1. */
+  counter-reset: chuong phuluc;
+}
+
+/* --------------------------------------------------------------------------
+   4. Doan van
+   -------------------------------------------------------------------------- */
+p {
+  margin: 0 0 0.35em 0;
+  text-indent: 1.2em;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Doan khong thut dong (dung cho trang bia, caption, ghi chu...) */
+p.khong-thut,
+.khong-thut p,
+.trang-bia p,
+.caption,
+figcaption,
+caption,
+blockquote p,
+.hop-nhan-xet p,
+.code-nhan,
+td p,
+th p,
+li p {
+  text-indent: 0;
+}
+
+strong, b {
+  font-weight: bold;
+}
+
+em, i {
+  font-style: italic;
+}
+
+a {
+  color: var(--muc);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Mo phong trang giay A4 khi xem tren man hinh
+   -------------------------------------------------------------------------- */
+@media screen {
+  body {
+    background: #d9d9d9;
+    padding: 24px 0 48px 0;
+  }
+
+  .trang {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 18px auto;
+    padding: 25mm 20mm 22mm 30mm;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    overflow-wrap: break-word;
+  }
+}
+
+/* Khi in: bo mo phong, moi khoi .trang la mot phan tiep dien binh thuong */
+@media print {
+  .trang {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Thanh cong cu — chi hien tren man hinh
+   -------------------------------------------------------------------------- */
+.thanh-cong-cu {
+  width: 210mm;
+  margin: 0 auto 18px auto;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid var(--xam-vien);
+  border-left: 4px solid var(--muc);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.thanh-cong-cu button {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--muc);
+  border: none;
+  padding: 7px 16px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.thanh-cong-cu .ghi-chu-in {
+  color: #333333;
+}
+
+@media print {
+  .thanh-cong-cu,
+  .an-khi-in {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Tieu de va danh so tu dong bang CSS counters
+   -------------------------------------------------------------------------- */
+
+/* --- H1: tieu de chuong --- */
+h1 {
+  break-before: page;
+  page-break-before: always;
+  margin: 0 0 1.4em 0;
+  padding-bottom: 0.4em;
+  border-bottom: 1.5pt solid var(--muc);
+  color: var(--muc);
+  font-size: 17pt;
+  font-weight: bold;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+  break-after: avoid;
+  page-break-after: avoid;
+  counter-increment: chuong;
+  counter-reset: muc2 bang hinh;
+}
+
+h1::before {
+  content: "CHƯƠNG " counter(chuong) ". ";
+}
+
+/* H1 khong danh so: trang bia, loi cam doan, muc luc, danh muc, tai lieu... */
+h1.khong-so,
+h1.tieu-de-phu {
+  counter-increment: none;
+}
+
+h1.khong-so::before,
+h1.tieu-de-phu::before {
+  content: none;
+}
+
+/* H1 phu luc: danh so A, B, C... */
+h1.phu-luc {
+  counter-increment: phuluc;
+  counter-reset: bang hinh muc2;
+}
+
+h1.phu-luc::before {
+  content: "PHỤ LỤC " counter(phuluc, upper-alpha) ". ";
+}
+
+/* H1 dau tien khong can sang trang moi */
+h1.trang-dau {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+/* --- H2: muc cap 2 --- */
+h2 {
+  margin: 1.5em 0 0.5em 0;
+  color: var(--muc);
+  font-size: 14pt;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: left;
+  break-after: avoid;
+  page-break-after: avoid;
+  counter-increment: muc2;
+  counter-reset: muc3;
+}
+
+h2::before {
+  content: counter(chuong) "." counter(muc2) ". ";
+}
+
+h1.phu-luc ~ h2::before {
+  content: counter(phuluc, upper-alpha) "." counter(muc2) ". ";
+}
+
+h2.khong-so {
+  counter-increment: none;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+h2.khong-so::before,
+h1.phu-luc ~ h2.khong-so::before {
+  content: none;
+}
+
+/* --- H3: muc cap 3 --- */
+h3 {
+  margin: 1.2em 0 0.4em 0;
+  color: var(--den);
+  font-size: 13pt;
+  font-weight: bold;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: left;
+  break-after: avoid;
+  page-break-after: avoid;
+  counter-increment: muc3;
+}
+
+h3::before {
+  content: counter(chuong) "." counter(muc2) "." counter(muc3) ". ";
+  font-style: normal;
+}
+
+h3.khong-so {
+  counter-increment: none;
+}
+
+h3.khong-so::before {
+  content: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Danh sach
+   -------------------------------------------------------------------------- */
+ul, ol {
+  margin: 0.3em 0 0.7em 0;
+  padding-left: 1.9em;
+}
+
+li {
+  margin-bottom: 0.22em;
+  text-align: justify;
+}
+
+ul.khong-dau {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. Bang — caption dat TREN bang, danh so tu dong "Bang x.y."
+   -------------------------------------------------------------------------- */
+table {
+  width: 100%;
+  margin: 0.5em 0 1.1em 0;
+  border-collapse: collapse;
+  font-size: 12pt;
+  line-height: 1.4;
+  /* Bang dai duoc phep tran sang trang sau (thead tu lap lai), nhung tung hang
+     thi khong bi cat (xem quy tac `tr` ben duoi). */
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+/* Bang ngan (duoi 6 hang) giu tron trong mot trang de khong bi tach vun */
+table.bang-gon {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table caption {
+  caption-side: top;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 0.4em;
+  color: var(--den);
+  font-size: 12pt;
+  font-style: italic;
+  text-align: center;
+  counter-increment: bang;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+table caption::before {
+  content: "Bảng " counter(chuong) "." counter(bang) ". ";
+  font-style: normal;
+  font-weight: bold;
+}
+
+h1.phu-luc ~ table caption::before {
+  content: "Bảng " counter(phuluc, upper-alpha) "." counter(bang) ". ";
+  font-style: normal;
+  font-weight: bold;
+}
+
+table caption.khong-so {
+  counter-increment: none;
+}
+
+table caption.khong-so::before {
+  content: none;
+}
+
+th, td {
+  border: 0.5pt solid var(--xam-vien);
+  padding: 4pt 6pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--xam-nhat);
+  color: var(--den);
+  font-weight: bold;
+  text-align: center;
+}
+
+thead {
+  display: table-header-group; /* lap lai header khi bang tran trang */
+  /* Khong de hang tieu de dung le o cuoi trang, than bang sang trang sau */
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+td.giua, th.giua {
+  text-align: center;
+}
+
+td.phai, th.phai {
+  text-align: right;
+}
+
+/* Bang khong ke vien — dung cho trang bia, thong tin sinh vien */
+table.tron,
+table.tron th,
+table.tron td {
+  border: none;
+}
+
+table.tron th,
+table.tron td {
+  background: none;
+  padding: 2pt 6pt;
+}
+
+/* --------------------------------------------------------------------------
+   10. Hinh anh — caption dat DUOI hinh, danh so tu dong "Hinh x.y."
+   -------------------------------------------------------------------------- */
+figure {
+  margin: 1em 0 1.1em 0;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img,
+figure .khung-anh-trong {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  /* Chan tren chieu cao: anh chup man hinh dai neu de nguyen ti le co the cao
+     hon vung in cua trang A4 (250mm) va bi Chrome cat lam hai trang. */
+  max-height: 215mm;
+  object-fit: contain;
+  margin: 0 auto;
+  border: 0.5pt solid var(--xam-vien);
+  padding: 2pt;
+}
+
+/* Hinh rat cao (ti le cao/rong > 1,35): Chrome khi in KHONG ap dung chinh xac
+   `max-height` bang mm cho the <img>, nen chieu cao duoc dieu khien gian tiep
+   bang phan tram be rong vung in (160mm). Anh 07 la 1900x2795, dat 91% be rong
+   (146mm) cho ra ~215mm chieu cao, vua trong mot trang A4 ke ca dong chu thich. */
+figure.hinh-cao img {
+  max-height: none;
+  width: 91%;
+}
+
+/* Anh 01 (1900x2360) neu de het be rong se cao 199mm, day ca hinh sang trang
+   sau va bo trong hon nua trang truoc do. Dat 70% be rong (112mm) cho ra
+   ~139mm chieu cao, vua du cho hinh nam ngay sau doan van dan trong cung trang. */
+figure.hinh-hep {
+  margin-top: 0.4em;
+}
+
+figure.hinh-hep img {
+  max-height: none;
+  width: 70%;
+}
+
+/* O trong cho anh chua chen — nguoi viet chuong sau thay bang <img> */
+.khung-anh-trong {
+  min-height: 45mm;
+  padding: 18mm 6mm !important;
+  color: #777777;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-style: italic;
+  text-align: center;
+}
+
+figure figcaption {
+  margin-top: 0.45em;
+  font-size: 12pt;
+  font-style: italic;
+  text-align: center;
+  counter-increment: hinh;
+}
+
+figure figcaption::before {
+  content: "Hình " counter(chuong) "." counter(hinh) ". ";
+  font-style: normal;
+  font-weight: bold;
+}
+
+h1.phu-luc ~ figure figcaption::before {
+  content: "Hình " counter(phuluc, upper-alpha) "." counter(hinh) ". ";
+  font-style: normal;
+  font-weight: bold;
+}
+
+figure figcaption.khong-so {
+  counter-increment: none;
+}
+
+figure figcaption.khong-so::before {
+  content: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Khoi code
+   -------------------------------------------------------------------------- */
+.khoi-code {
+  margin: 0.6em 0 1.1em 0;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.khoi-code .code-nhan {
+  margin: 0;
+  padding: 2pt 6pt;
+  border: 0.5pt solid var(--xam-vien);
+  border-bottom: none;
+  border-left: 2pt solid var(--muc);
+  background: var(--xam-nhat);
+  color: var(--muc);
+  font-family: var(--mono-font);
+  font-size: 9.5pt;
+  font-weight: bold;
+  text-align: left;
+}
+
+pre {
+  margin: 0;
+  padding: 5pt 7pt;
+  border: 0.5pt solid var(--xam-vien);
+  border-left: 2pt solid var(--muc);
+  background: var(--xam-code);
+  font-family: var(--mono-font);
+  font-size: 10.5pt;
+  line-height: 1.35;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  tab-size: 4;
+}
+
+code {
+  font-family: var(--mono-font);
+  font-size: 0.94em;
+}
+
+p code, li code, td code {
+  padding: 0 1pt;
+}
+
+/* --------------------------------------------------------------------------
+   12. Blockquote ghi chu va hop "Nhan xet"
+   -------------------------------------------------------------------------- */
+blockquote {
+  margin: 0.7em 0 0.9em 0;
+  padding: 0 0 0 10pt;
+  border-left: 2pt solid var(--muc);
+  font-size: 12pt;
+  font-style: italic;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.hop-nhan-xet {
+  margin: 0.8em 0 1.1em 0;
+  padding: 6pt 9pt;
+  border: 0.5pt solid var(--muc);
+  font-size: 12.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.hop-nhan-xet::before {
+  content: "Nhận xét";
+  display: block;
+  margin-bottom: 0.25em;
+  color: var(--muc);
+  font-weight: bold;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+
+.hop-nhan-xet.khong-nhan::before {
+  content: none;
+}
+
+/* Hop TODO — nhac nguoi viet chuong ky thuat, hien ca khi in de de soat */
+.hop-todo {
+  margin: 0.9em 0;
+  padding: 6pt 9pt;
+  border: 0.5pt dashed var(--xam-vien);
+  color: #666666;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-style: italic;
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   13. Trang bia
+   -------------------------------------------------------------------------- */
+.trang-bia {
+  text-align: center;
+  break-after: page;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Khi in: keo trang bia cao bang vung noi dung cua mot trang A4
+   (297mm - 25mm le tren - 22mm le duoi = 250mm; tru mot chut cho an toan) */
+@media print {
+  .trang-bia {
+    min-height: 244mm;
+  }
+}
+
+.trang-bia .ten-truong {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.trang-bia .gach-doi {
+  width: 62%;
+  margin: 5pt auto 0 auto;
+  border: none;
+  border-top: 1pt solid var(--den);
+  border-bottom: 2.5pt solid var(--den);
+  height: 3pt;
+}
+
+.trang-bia .o-logo {
+  width: 30mm;
+  height: 30mm;
+  margin: 12mm auto;
+  border: 0.5pt solid var(--xam-vien);
+  color: #999999;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8pt;
+  font-style: italic;
+  line-height: 30mm;
+  text-align: center;
+}
+
+.trang-bia .nhan-bao-cao {
+  margin: 0 0 4mm 0;
+  font-size: 21pt;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muc);
+}
+
+.trang-bia .ten-mon {
+  margin: 0 0 12mm 0;
+  font-size: 14pt;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trang-bia .khung-de-tai {
+  margin: 0 auto 12mm auto;
+  padding: 7mm 6mm;
+  border: 1.5pt solid var(--muc);
+  max-width: 92%;
+}
+
+.trang-bia .khung-de-tai .nhan-de-tai {
+  margin: 0 0 2.5mm 0;
+  font-size: 12pt;
+  font-style: italic;
+  text-align: center;
+}
+
+.trang-bia .khung-de-tai .ten-de-tai {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: bold;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--muc);
+}
+
+/* Chu y: khong dung `margin: 0 auto` o day — .trang-bia la flex column,
+   margin ngang auto se lam khoi co lai theo noi dung va gay xuong dong xau. */
+.trang-bia .thong-tin {
+  width: 100%;
+  margin: 0 0 12mm 0;
+  padding: 0 4mm;
+  align-self: stretch;
+  font-size: 13pt;
+  line-height: 1.75;
+  text-align: left;
+}
+
+.trang-bia .thong-tin table {
+  margin: 0;
+  font-size: 13pt;
+}
+
+.trang-bia .thong-tin td {
+  padding: 1.5pt 4pt;
+}
+
+.trang-bia .thong-tin td.nhan {
+  width: 40%;
+  white-space: nowrap;
+}
+
+.trang-bia .dia-danh {
+  margin: 0;
+  font-size: 13pt;
+  font-style: italic;
+  text-align: center;
+}
+
+.trang-bia .day-len {
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   14. Muc luc — leader dau cham va cot so trang
+   -------------------------------------------------------------------------- */
+.muc-luc {
+  font-size: 12.5pt;
+}
+
+.muc-luc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.muc-luc li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Mot dong muc luc: ten muc — leader cham — so trang */
+.muc-luc .dong {
+  display: flex;
+  align-items: baseline;
+  margin: 0.18em 0;
+  text-align: left;
+}
+
+.muc-luc .dong .ten {
+  flex: 0 1 auto;
+  padding-right: 3pt;
+}
+
+.muc-luc .dong .cham {
+  flex: 1 1 auto;
+  min-width: 12pt;
+  height: 0.85em;
+  margin: 0 2pt;
+  border-bottom: 0.5pt dotted #666666;
+}
+
+.muc-luc .dong .so-trang {
+  flex: 0 0 auto;
+  min-width: 22pt;
+  padding-left: 3pt;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.muc-luc .cap-1 {
+  margin-top: 0.5em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.muc-luc .cap-2 {
+  padding-left: 8mm;
+}
+
+.muc-luc .cap-3 {
+  padding-left: 16mm;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   15. Danh muc bang / hinh
+   -------------------------------------------------------------------------- */
+.danh-muc {
+  font-size: 12.5pt;
+}
+
+.danh-muc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.danh-muc .dong {
+  display: flex;
+  align-items: baseline;
+  margin: 0.18em 0;
+  text-align: left;
+}
+
+.danh-muc .dong .ten {
+  flex: 0 1 auto;
+}
+
+.danh-muc .dong .cham {
+  flex: 1 1 auto;
+  min-width: 12pt;
+  height: 0.85em;
+  margin: 0 3pt;
+  border-bottom: 0.5pt dotted #666666;
+}
+
+.danh-muc .dong .so-trang {
+  flex: 0 0 auto;
+  min-width: 22pt;
+  text-align: right;
+}
+
+.ghi-chu-cap-nhat {
+  margin-top: 1em;
+  color: #666666;
+  font-size: 11pt;
+  font-style: italic;
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   16. Tai lieu tham khao
+   -------------------------------------------------------------------------- */
+.tai-lieu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12.5pt;
+}
+
+.tai-lieu li {
+  margin-bottom: 0.6em;
+  padding-left: 9mm;
+  text-indent: -9mm;
+  text-align: justify;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   17. Loi cam doan / cam on / ky ten
+   -------------------------------------------------------------------------- */
+.khoi-ky-ten {
+  margin-top: 8mm;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.khoi-ky-ten .cum-ky {
+  width: 62%;
+  margin-left: auto;
+  text-align: center;
+}
+
+.khoi-ky-ten p {
+  margin: 0 0 0.2em 0;
+  text-indent: 0;
+  text-align: center;
+}
+
+.khoi-ky-ten .chuc-danh {
+  font-style: italic;
+}
+
+.khoi-ky-ten .cho-ky {
+  height: 16mm;
+}
+
+.khoi-ky-ten .ten-ky {
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   18. Tien ich chung
+   -------------------------------------------------------------------------- */
+.giua {
+  text-align: center;
+}
+
+.dam {
+  font-weight: bold;
+}
+
+.nghieng {
+  font-style: italic;
+}
+
+.nho {
+  font-size: 11pt;
+}
+
+.cho-dien {
+  letter-spacing: 0.06em;
+}
+
+.sang-trang {
+  break-after: page;
+  page-break-after: always;
+}
+
+.khong-tach {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   19. Bang kiem thu 6 cot (muc 4.3) — nhieu cot nen giam co chu va noi dong
+   -------------------------------------------------------------------------- */
+table.bang-kiem-thu {
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+table.bang-kiem-thu th,
+table.bang-kiem-thu td {
+  padding: 3pt 4pt;
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+table.bang-kiem-thu code {
+  font-size: 0.9em;
+  overflow-wrap: break-word;
+}
